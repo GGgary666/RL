@@ -22,6 +22,7 @@ uv --version
 git submodule update --init --recursive
 
 # 3. Install the base dependency set from the lockfile (default dev + build
-#    groups, no extras). --locked fails loudly if the lockfile is stale rather
-#    than silently rewriting it.
-uv sync --locked
+#    groups plus the CPU-only test group so `pytest` is ready without an extra
+#    sync). No GPU-only extras. --locked fails loudly if the lockfile is stale
+#    rather than silently rewriting it.
+uv sync --locked --group test
